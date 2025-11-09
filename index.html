@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Sentences Quiz</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f4f9;
+            color: #333;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            color: #4CAF50;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .question-card {
+            background-color: #e8f5e9;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            border-left: 5px solid #4CAF50;
+        }
+        .question-card p {
+            font-weight: bold;
+            margin-top: 0;
+        }
+        .options label {
+            display: block;
+            background: #fff;
+            padding: 10px;
+            margin-bottom: 8px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .options label:hover {
+            background-color: #e0e0e0;
+        }
+        input[type="radio"] {
+            margin-right: 10px;
+        }
+        #submitBtn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: background-color 0.3s;
+        }
+        #submitBtn:hover {
+            background-color: #45a049;
+        }
+        #results {
+            margin-top: 25px;
+            padding: 20px;
+            border: 2px dashed #4CAF50;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 1.1em;
+            font-weight: bold;
+            display: none; /* Hidden until quiz is submitted */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Simple Present Tense Quiz</h1>
+        <form id="quizForm">
+
+            <div class="question-card">
+                <p>1. Choose the correct sentence for: **Param / read / book**</p>
+                <div class="options">
+                    <label><input type="radio" name="q1" value="a"> Param is reading a book.</label>
+                    <label><input type="radio" name="q1" value="b"> Param reads a book.</label>
+                    <label><input type="radio" name="q1" value="c"> Param read a book.</label>
+                </div>
+            </div>
+
+            <div class="question-card">
+                <p>2. Choose the correct sentence for: **Rishab / play / flute**</p>
+                <div class="options">
+                    <label><input type="radio" name="q2" value="a"> Rishab playing flute.</label>
+                    <label><input type="radio" name="q2" value="b"> Rishab plays flute.</label>
+                    <label><input type="radio" name="q2" value="c"> Rishab plays the flute.</label>
+                </div>
+            </div>
+
+            <div class="question-card">
+                <p>3. Choose the correct sentence for: **Priya / eat / orange**</p>
+                <div class="options">
+                    <label><input type="radio" name="q3" value="a"> Priya eats orange.</label>
+                    <label><input type="radio" name="q3" value="b"> Priya eats an orange.</label>
+                    <label><input type="radio" name="q3" value="c"> Priya is eating orange.</label>
+                </div>
+            </div>
+
+            <div class="question-card">
+                <p>4. Choose the correct sentence for: **Mother / paint / wall**</p>
+                <div class="options">
+                    <label><input type="radio" name="q4" value="a"> Mother paints a wall.</label>
+                    <label><input type="radio" name="q4" value="b"> Mother is paint a wall.</label>
+                    <label><input type="radio" name="q4" value="c"> Mother painted wall.</label>
+                </div>
+            </div>
+
+            <div class="question-card">
+                <p>5. Choose the correct sentence for: **Amir / climb / tree**</p>
+                <div class="options">
+                    <label><input type="radio" name="q5" value="a"> Amir is climbing tree.</label>
+                    <label><input type="radio" name="q5" value="b"> Amir climb a tree.</label>
+                    <label><input type="radio" name="q5" value="c"> Amir climbs a tree.</label>
+                </div>
+            </div>
+
+            <button type="submit" id="submitBtn">Submit Answers</button>
+
+        </form>
+
+        <div id="results"></div>
+
+    </div>
+
+    <script>
+        const quizForm = document.getElementById('quizForm');
+        const resultsDiv = document.getElementById('results');
+
+        // Define the correct answers
+        const correctAnswers = {
+            q1: 'b', // Param reads a book.
+            q2: 'c', // Rishab plays the flute.
+            q3: 'b', // Priya eats an orange.
+            q4: 'a', // Mother paints a wall.
+            q5: 'c'  // Amir climbs a tree.
+        };
+
+        quizForm.addEventListener('submit', function(event) {
+            event.preventDefault(); // Stop the form from submitting normally
+
+            let score = 0;
+            const totalQuestions = Object.keys(correctAnswers).length;
+            const formData = new FormData(quizForm);
+
+            // Check answers
+            for (const [question, correctAnswer] of Object.entries(correctAnswers)) {
+                // Check if the user selected an answer for this question
+                const userAnswer = formData.get(question);
+
+                if (userAnswer === correctAnswer) {
+                    score++;
+                }
+            }
+
+            // Display results
+            resultsDiv.style.display = 'block';
+            resultsDiv.innerHTML = `You scored ${score} out of ${totalQuestions}!<br>(${((score / totalQuestions) * 100).toFixed(0)}%)`;
+
+            // Reset button text or style if needed
+            document.getElementById('submitBtn').innerText = 'Submit Again';
+        });
+    </script>
+
+</body>
+</html>
